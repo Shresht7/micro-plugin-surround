@@ -118,6 +118,11 @@ end
 ---@param bp BufPane
 ---@param r string
 function preRune(bp, r)
+    -- skip auto-surround if the setting is disabled
+    if not bp.Buf.Settings["surround.auto"] then
+        return true
+    end
+
     -- skip if no selection
     if not bp.Cursor:HasSelection() then
         return true
@@ -139,5 +144,6 @@ end
 
 --- Plugin Initialization. Called after buffers are ready
 function init()
+    config.RegisterCommonOption("surround", "auto", true)
     config.MakeCommand("surround", surround, config.NoComplete)
 end
