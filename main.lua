@@ -3,6 +3,7 @@ VERSION = "0.1.0"
 -- Library
 local micro = import("micro")
 local config = import("micro/config")
+local buffer = import("micro/buffer")
 
 -- ========
 -- COMMANDS
@@ -29,9 +30,22 @@ local function surround(bp, args)
         open, close = args[1], args[2]
     end
 
-    micro.InfoBar():Message("Surround with " .. open .. close)
+    -- Get selection range
+    local a, b = cursor.CurSelection[1], cursor.CurSelection[2]
+    local startLoc = buffer.Loc(a.X, a.Y)
+    local endLoc = buffer.Loc(b.X, b.Y)
 
-    -- TODO: actually surround selection with arg1 and arg2
+    -- Swap if selection is backwards
+    if startLoc:GreaterThan(endLoc) then
+        startLoc, endLoc = endLoc, startLoc
+    end
+
+    -- Surround selection with open and close
+    buf:Insert(endLoc, close) -- Insert endLoc first so that startLoc doesn't shift
+    buf:Insert(startLoc, open)
+
+    -- Reset selection after surrounding
+    cursor:ResetSelection()
 end
 
 -- ====
