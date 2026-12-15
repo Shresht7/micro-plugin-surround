@@ -4,10 +4,10 @@ A [micro][micro-github] plugin for surrounding selected text with matching chara
 
 ## Features
 
-- **Auto-Surround**: Type a surround symbol (like `(` or `"`) while text is selected to wrap it instead of replacing it.
-- **Command**: Use the `surround` command to wrap selected text with built-in or custom symbols. (e.g. `surround | |`)
-- **Multi-Cursor**: Works with multiple cursors at once.
-- **Stackable Surrounds**: The inner selection is preserved after wrapping, so you can stack multiple layers.
+- `Auto-Surround`: Type a surround symbol (like `(` or `"`) while text is selected to wrap it instead of replacing it
+- `Command`: Use the `surround` command to wrap selected text with built-in or custom symbols (e.g. `surround | |`)
+- `Multi-Cursor`: Works with multiple cursors at once
+- `Stackable Surrounds`: The inner selection is preserved after wrapping, so you can stack multiple layers
 
 ## Installation
 

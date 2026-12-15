@@ -24,7 +24,7 @@ Notes:
 
 - Typing either the opening or closing symbol of a known pair uses that pair (e.g. `(` or `)` both produce `(...)`).
 - The inner text remains selected after wrapping, so surrounds can be stacked (e.g. select `text`, type `(` then `{` to get `({text})`).
-- Auto-surround triggers for the primary cursor selection.
+- Auto-surround applies when all cursors have selections. If selections are mixed (some cursors selected, others not), normal typing behavior is preserved.
 
 ### Command
 
