@@ -144,6 +144,12 @@ end
 
 --- Plugin Initialization. Called after buffers are ready
 function init()
+    -- Configuration Options
     config.RegisterCommonOption("surround", "auto", true)
+
+    -- Commands
     config.MakeCommand("surround", surround, config.NoComplete)
+
+    -- Runtime Files
+    config.AddRuntimeFile("surround", config.RTHelp, "help/surround.md")
 end
