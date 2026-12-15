@@ -1,6 +1,6 @@
 {
     "Name": "surround",
-    "Description": "A template for a micro plugin",
+    "Description": "A micro plugin for surrounding selected text with matching character pairs or custom symbols",
     "Website": "https://github.com/Shresht7/micro-plugin-surround",
     "Tags": [
         "surround",
