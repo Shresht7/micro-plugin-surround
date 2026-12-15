@@ -1,41 +1,82 @@
-# micro plugin template
+# `surround` - mirco plugin
 
-A template for a plugin for the [micro][micro-github] editor.
+A [micro][micro-github] plugin for surrounding selected text with matching character pairs or custom symbols.
+
+## Features
+
+- **Auto-Surround**: Type a surround symbol (like `(` or `"`) while text is selected to wrap it instead of replacing it.
+- **Command**: Use the `surround` command to wrap selected text with built-in or custom symbols. (e.g. `surround | |`)
+- **Multi-Cursor**: Works with multiple cursors at once.
+- **Stackable Surrounds**: The inner selection is preserved after wrapping, so you can stack multiple layers.
+
+## Installation
+
+1. Clone the repository into micro's plugin directory (``~/.config/micro/plug/``)
+2. Restart micro to reload plugins.
+3. Profit?
+
 
 ## Usage
 
-1. Use this template to quickly initialize a repository.
+### Auto-Surround
 
-2. Clone the repo and symlink it into the micro's plugins folder (`~/.config/micro/plug/`)
+When `surround.auto` is enabled (default: `true`), selecting text and typing a known surround symbol wraps the selection.
 
-    > `TIP`: You can clone it directly into the plugins folder.
+Supported symbol pairs:
+- `"` `"`
+- `'` `'`
+- `(` `)`
+- `[` `]`
+- `{` `}`
+- `<` `>`
+- `` ` `` `` ` ``
 
-3. Find and Replace the placeholders:
-    - `surround`
-    - `Shresht7`
+Typing either the opening or closing symbol of a known pair uses that pair (e.g. `(` or `)` both produce `(...)`)
 
-4. Start working on your plugin. Your plugin will be loaded by Micro automatically.
+The wrapped text remains selected after insertion, so surrounds can be stacked:
 
-## Development
+1. Select `text`
+2. Type `(` -> `(text)`
+3. Type `{` -> `{(text)}`
 
-> [!TIP]
-> When developing with VS Code, you can use the [Lua extension][Lua-Extension] and the [`micro-plugin-dev`][micro-plugin-dev] library so that you're are not developing in the dark. It helps with intellisense, auto-complete and docs.
->
-> Clone the [`micro-plugin-dev`][micro-plugin-dev] repo somewhere.
-> ```sh
-> git clone https://github.com/Shresht7/micro-plugin-dev.git ~/.config/micro/micro-plugin-dev
-> ```
-> Install and enable the [Lua Extension][Lua-Extension] in VS Code.
->
-> Then point your `Lua.workspace.library` setting in [`.vscode/settings.json`](.vscode/settings.json) to it. 
->
-> ```json
-> {
->   "Lua.workspace.library": [
->       "~/.config/micro/micro-plugin-dev"
->   ]
-> }
-> ```
+### Command
+
+Use the `surround` command to wrap selection with arbitrary symbols of your choice:
+
+```
+surround
+surround <char>
+surround <open> <close>
+```
+
+- `surround` - wraps with default pair (double-quotes). `"..."`
+- `surround <char>` - if `<char>` is a known pair, uses that pair; otherwise wraps the `<char>` on both sides.
+- `surround <open> <close>` - wraps with the specified opening and closing symbols.
+
+Examples:
+
+```
+surround
+surround (
+surround **
+surround /* */
+```
+
+If there are no active selections, the command does nothing.
+
+### Options
+
+| Option          | Type   | Default | Description                  |
+| --------------- | ------ | ------- | ---------------------------- |
+| `surround.auto` | `bool` | `true`  | Enable auto-surround feature |
+
+Example settings.json:
+
+```json
+{
+    "surround.auto": true
+}
+```
 
 ---
 

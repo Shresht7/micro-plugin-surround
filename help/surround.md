@@ -1,6 +1,6 @@
 # `surround` Plugin
 
-Wraps active text selections in matching character pairs or custom delimiters.
+Wraps active text selections in matching character pairs or custom symbols.
 
 It works with multi-cursor selections and preserves selections for stacking pairs.
 
