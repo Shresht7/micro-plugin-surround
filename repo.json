@@ -1,7 +1,7 @@
 {
     "Name": "surround",
     "Description": "A template for a micro plugin",
-    "Website": "https://github.com/Shresht7/surround",
+    "Website": "https://github.com/Shresht7/micro-plugin-surround",
     "Tags": [
         "surround",
         "quote",
@@ -10,7 +10,7 @@
     "Versions": [
         {
             "Version": "0.1.0",
-            "Url": "https://github.com/Shresht7/surround/archive/v0.1.0.zip",
+            "Url": "https://github.com/Shresht7/micro-plugin-surround/archive/v0.1.0.zip",
             "Require": {
                 "micro": ">=2.0.0"
             }
