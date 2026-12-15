@@ -3,8 +3,9 @@
     "Description": "A template for a micro plugin",
     "Website": "https://github.com/Shresht7/surround",
     "Tags": [
-        "template",
-        "tools"
+        "surround",
+        "quote",
+        "brackets"
     ],
     "Versions": [
         {
