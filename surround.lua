@@ -114,7 +114,7 @@ end
 -- HANDLERS
 -- ========
 
----comment
+--- Surround the selected text when a matching symbol is typed
 ---@param bp BufPane
 ---@param r string
 function preRune(bp, r)
@@ -123,19 +123,32 @@ function preRune(bp, r)
         return true
     end
 
-    -- skip if no selection
-    if not bp.Cursor:HasSelection() then
-        return true
-    end
-
+    -- Get the pair for the typed rune
     local open, close = getPair(r)
-
-    if open and close then
-        surroundCursor(bp.Buf, bp.Cursor, open, close)
-        return false
+    if not open or not close then
+        return true -- not a surround char
     end
 
-    return true
+    local cursors = bp.Buf:GetCursors()
+    if #cursors == 0 then
+        return true -- no cursors
+    end
+
+    -- Only auto-surround when all cursors have selections.
+    -- This avoids mixed selection/non-selection cases because preRune can only
+    -- swallow or allow the typed rune globally
+    for i = 1, #cursors do
+        if not cursors[i]:HasSelection() then
+            return true
+        end
+    end
+
+    -- Surround all selected cursors
+    for i = #cursors, 1, -1 do
+        surroundCursor(bp.Buf, cursors[i], open, close)
+    end
+
+    return false
 end
 
 -- ====
