@@ -155,11 +155,14 @@ end
 -- INIT
 -- ====
 
---- Plugin Initialization. Called after buffers are ready
-function init()
+--- Plugin Pre-Initialization
+function preinit()
     -- Configuration Options
     config.RegisterCommonOption("surround", "auto", true)
+end
 
+--- Plugin Initialization. Called after buffers are ready
+function init()
     -- Commands
     config.MakeCommand("surround", surround, config.NoComplete)
 
