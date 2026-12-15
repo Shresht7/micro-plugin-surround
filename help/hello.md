@@ -1,4 +1,4 @@
-# __PLACEHOLDER_PLUGIN_NAME__ Plugin
+# surround Plugin
 
 This plugin adds a simple hello command.
 

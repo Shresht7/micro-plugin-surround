@@ -1,7 +1,7 @@
 {
-    "Name": "__PLACEHOLDER_PLUGIN_NAME__",
+    "Name": "surround",
     "Description": "A template for a micro plugin",
-    "Website": "https://github.com/__PLACEHOLDER_GITHUB_OWNER__/__PLACEHOLDER_PLUGIN_NAME__",
+    "Website": "https://github.com/Shresht7/surround",
     "Tags": [
         "template",
         "tools"
@@ -9,7 +9,7 @@
     "Versions": [
         {
             "Version": "0.1.0",
-            "Url": "https://github.com/__PLACEHOLDER_GITHUB_OWNER__/__PLACEHOLDER_PLUGIN_NAME__/archive/v0.1.0.zip",
+            "Url": "https://github.com/Shresht7/surround/archive/v0.1.0.zip",
             "Require": {
                 "micro": ">=2.0.0"
             }
