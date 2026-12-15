@@ -5,6 +5,17 @@ local micro = import("micro")
 local config = import("micro/config")
 local buffer = import("micro/buffer")
 
+-- Surround Symbol Pairs
+local surroundSymbols = {
+    { "\"", "\"" },
+    { "'",  "'" },
+    { "(",  ")" },
+    { "[",  "]" },
+    { "{",  "}" },
+    { "<",  ">" },
+    { "`",  "`" }
+}
+
 -- ========
 -- COMMANDS
 -- ========
@@ -46,6 +57,29 @@ local function surround(bp, args)
 
     -- Reset selection after surrounding
     cursor:ResetSelection()
+end
+
+-- ========
+-- HANDLERS
+-- ========
+
+---comment
+---@param bp BufPane
+---@param r Rune
+function preRune(bp, r)
+    -- skip if no selection
+    if bp.Cursor:HasSelection() ~= true then
+        return true
+    end
+
+    -- check if we typed a surround symbol
+    for _, s in ipairs(surroundSymbols) do
+        if r == s[1] or r == s[2] then
+            -- surround the selection with the symbol pair
+            surround(bp, { s[1], s[2] })
+            return false
+        end
+    end
 end
 
 -- ====
