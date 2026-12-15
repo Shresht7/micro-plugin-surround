@@ -3,6 +3,7 @@ VERSION = "0.1.0"
 -- Library
 local config = import("micro/config")
 local buffer = import("micro/buffer")
+local util = import("micro/util")
 
 -- Surround Symbol Pairs
 local surroundSymbols = {
@@ -44,6 +45,7 @@ end
 ---@param open string
 ---@param close string
 local function surroundCursor(buf, cursor, open, close)
+    -- Get selection start and end
     local a, b = cursor.CurSelection[1], cursor.CurSelection[2]
     local startLoc = buffer.Loc(a.X, a.Y)
     local endLoc = buffer.Loc(b.X, b.Y)
@@ -57,7 +59,18 @@ local function surroundCursor(buf, cursor, open, close)
     buf:Insert(endLoc, close)
     buf:Insert(startLoc, open)
 
-    cursor:ResetSelection()
+    -- Shift the selection to stay on the inner text so that we can stack surround pairs
+    local openLen = util.CharacterCountInString(open)
+    local newStart = buffer.Loc(startLoc.X + openLen, startLoc.Y)
+    local newEnd = endLoc
+    if startLoc.Y == endLoc.Y then
+        newEnd = buffer.Loc(endLoc.X + openLen, endLoc.Y)
+    end
+
+    -- Update selection
+    cursor:SetSelectionStart(newStart)
+    cursor:SetSelectionEnd(newEnd)
+    cursor:GotoLoc(newEnd)
 end
 
 
