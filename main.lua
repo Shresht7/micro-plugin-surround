@@ -1,7 +1,6 @@
 VERSION = "0.1.0"
 
 -- Library
-local micro = import("micro")
 local config = import("micro/config")
 local buffer = import("micro/buffer")
 
@@ -16,32 +15,35 @@ local surroundSymbols = {
     { "`",  "`" }
 }
 
--- ========
--- COMMANDS
--- ========
-
----@param bp BufPane
----@param args string[]
-local function surround(bp, args)
-    local buf = bp.Buf
-    local cursor = bp.Cursor
-
-    -- skip if there is no selection
-    if cursor:HasSelection() ~= true then
-        return true
+---@param sym string
+---@return string?, string?
+local function getPair(sym)
+    for _, s in ipairs(surroundSymbols) do
+        if sym == s[1] or sym == s[2] then
+            return s[1], s[2]
+        end
     end
+    return nil, nil
+end
 
-    -- Get surround arguments
-    local open, close
-    if #args <= 0 then
-        open, close = "\"", "\""
-    elseif #args == 1 then
-        open, close = args[1], args[1]
-    else
-        open, close = args[1], args[2]
+---@param buf Buffer
+---@return boolean
+local function hasAnySelection(buf)
+    local cursors = buf:GetCursors()
+    for i = 1, #cursors do
+        if cursors[i]:HasSelection() then
+            return true
+        end
     end
+    return false
+end
 
-    -- Get selection range
+--- Surround the selection with given symbols
+---@param buf Buffer
+---@param cursor Cursor
+---@param open string
+---@param close string
+local function surroundCursor(buf, cursor, open, close)
     local a, b = cursor.CurSelection[1], cursor.CurSelection[2]
     local startLoc = buffer.Loc(a.X, a.Y)
     local endLoc = buffer.Loc(b.X, b.Y)
@@ -51,12 +53,48 @@ local function surround(bp, args)
         startLoc, endLoc = endLoc, startLoc
     end
 
-    -- Surround selection with open and close
-    buf:Insert(endLoc, close) -- Insert endLoc first so that startLoc doesn't shift
+    -- Insert endLoc first so that startLoc doesn't shift
+    buf:Insert(endLoc, close)
     buf:Insert(startLoc, open)
 
-    -- Reset selection after surrounding
     cursor:ResetSelection()
+end
+
+
+-- ========
+-- COMMANDS
+-- ========
+
+---@param bp BufPane
+---@param args string[]
+local function surround(bp, args)
+    local buf = bp.Buf
+
+    -- skip if there is no selection
+    if not hasAnySelection(buf) then
+        return true
+    end
+
+    -- Get surround arguments
+    local open, close
+    if #args <= 0 then
+        open, close = "\"", "\""
+    elseif #args == 1 then
+        open, close = getPair(args[1])
+        if not open or not close then
+            open, close = args[1], args[1]
+        end
+    else
+        open, close = args[1], args[2]
+    end
+
+    local cursors = buf:GetCursors()
+    for i = #cursors, 1, -1 do
+        local cursor = cursors[i]
+        if cursor:HasSelection() then
+            surroundCursor(buf, cursor, open, close)
+        end
+    end
 end
 
 -- ========
@@ -65,21 +103,21 @@ end
 
 ---comment
 ---@param bp BufPane
----@param r Rune
+---@param r string
 function preRune(bp, r)
     -- skip if no selection
-    if bp.Cursor:HasSelection() ~= true then
+    if not bp.Cursor:HasSelection() then
         return true
     end
 
-    -- check if we typed a surround symbol
-    for _, s in ipairs(surroundSymbols) do
-        if r == s[1] or r == s[2] then
-            -- surround the selection with the symbol pair
-            surround(bp, { s[1], s[2] })
-            return false
-        end
+    local open, close = getPair(r)
+
+    if open and close then
+        surroundCursor(bp.Buf, bp.Cursor, open, close)
+        return false
     end
+
+    return true
 end
 
 -- ====
